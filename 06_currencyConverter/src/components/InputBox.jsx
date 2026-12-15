@@ -38,14 +38,9 @@ function InputBox({
                     disabled={currencyDisable}
                     
                 >
-                    
-                        <option value="usd">
-                            usd
-                        </option>
-
-                        {currencyOptions.map((currency)=>{
+                        {currencyOptions.map((currency) => (
                             <option key={currency} value={currency}>{currency}</option>
-                        })}
+                        ))}
                 
                 </select>
             </div>
