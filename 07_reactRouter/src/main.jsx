@@ -4,6 +4,7 @@ import { Route, RouterProvider , createBrowserRouter, createRoutesFromElements }
 import Layout from './Layout.jsx'
 // import App from './App.jsx'
 import {Home , About , Contact, User, Github} from './components/index.js'
+import { githubInfoLoader } from './components/Github/Github.jsx'
 
 // const router = createBrowserRouter([
 //   {
@@ -32,7 +33,7 @@ const router = createBrowserRouter(createRoutesFromElements(
     <Route path='about'   element={<About/>}></Route>
     <Route path='contact' element={<Contact/>}></Route>
     <Route path='user/:userid' element={<User/>}></Route>
-    <Route path='github' element={<Github/>}></Route>
+    <Route loader={githubInfoLoader} path='github' element={<Github/>}></Route>
   </Route>
 ))
 
