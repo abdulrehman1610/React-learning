@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import { Route, RouterProvider , createBrowserRouter, createRoutesFromElements } from 'react-router-dom'
 import Layout from './Layout.jsx'
 // import App from './App.jsx'
-import {Home , About , Contact} from './components/index.js'
+import {Home , About , Contact, User} from './components/index.js'
 
 // const router = createBrowserRouter([
 //   {
@@ -31,6 +31,7 @@ const router = createBrowserRouter(createRoutesFromElements(
     <Route path=''        element={<Home/>}></Route>
     <Route path='about'   element={<About/>}></Route>
     <Route path='contact' element={<Contact/>}></Route>
+    <Route path='user/:userid' element={<User/>}></Route>
   </Route>
 ))
 
