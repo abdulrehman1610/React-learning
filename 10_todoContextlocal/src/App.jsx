@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import './App.css'
 import { TodoProvider } from './contexts'
+import { useEffect } from 'react'
 
 function App() {
 
@@ -24,6 +25,18 @@ function App() {
     setTodos( (prev) => prev.map( (prevTodo) => prevTodo === id ? {...prevTodo , completed : !prevTodo.completed}: prevTodo))
   }
   
+
+  useEffect(() => {
+    JSON.parse(localStorage.getItem('todos'))
+    
+    if (todos && todos.length > 0){
+      setTodos(todos)
+    }
+  } , [todos])
+
+  useEffect(() => {
+    localStorage.setItem('todos' ,JSON.stringify(todos))
+  })
 
 
 
