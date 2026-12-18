@@ -1,7 +1,22 @@
-import React from 'react'
+import { useTodo } from '../contexts';
+import { useState } from 'react';
 
 function TodoItem({ todo }) {
 
+    const {updateTodo , deleteTodo , toggleComplete} = useTodo()
+
+    const [isTodoEditable , setIsTodoEditable] = useState(false)
+    
+    const [todoMsg , setTodoMsg] = useState(todo.todo)
+
+    const editTodo = () => {
+        updateTodo(todo.id , {...todo , todo:todoMsg})
+        setIsTodoEditable(false)
+    }
+
+    const toggleCompleted = () => {
+        toggleComplete(todo)
+    }
 
     return (
         <div
@@ -48,3 +63,4 @@ function TodoItem({ todo }) {
 }
 
 export default TodoItem;
+ 
