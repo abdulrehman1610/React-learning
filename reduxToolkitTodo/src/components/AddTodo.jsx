@@ -17,14 +17,14 @@ function AddTodo() {
     <form onSubmit={addTodoHandler} className="flex gap-2 mb-6">
       <input
         type="text"
-        className="flex-1 bg-white rounded-lg border border-neutral-300 focus:border-neutral-900 text-sm outline-none text-neutral-900 placeholder-neutral-400 py-2.5 px-3.5 transition-colors"
+        className="flex-1 bg-neutral-900 rounded-lg border border-neutral-800 focus:border-neutral-500 text-sm outline-none text-neutral-100 placeholder-neutral-500 py-2.5 px-3.5 transition-colors"
         placeholder="Add a task..."
         value={input}
         onChange={(e) => setInput(e.target.value)}
       />
       <button
         type="submit"
-        className="text-white bg-neutral-900 hover:bg-neutral-800 font-medium py-2.5 px-4 rounded-lg text-sm transition-colors cursor-pointer shrink-0"
+        className="text-neutral-950 bg-neutral-100 hover:bg-white font-medium py-2.5 px-4 rounded-lg text-sm transition-colors cursor-pointer shrink-0"
       >
         Add
       </button>
