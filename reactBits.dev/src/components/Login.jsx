@@ -45,7 +45,7 @@ function Login() {
 
           {/* Heading */}
           <h1 className="text-[26px] font-semibold tracking-tight text-white leading-tight">
-            Sign in to Lumen
+            Sign in to Tabs
           </h1>
           <p className="text-sm text-neutral-300 mt-1.5 mb-7">
             We&apos;ll email you a magic link. No password needed.
@@ -114,7 +114,7 @@ function Login() {
 
       {/* Footer */}
       <p className="text-sm text-neutral-400 mt-7 text-center">
-        New to Lumen?{' '}
+        New to Tabs?{' '}
         <a href="#" className="font-semibold text-white hover:underline">
           Create an account
         </a>
