@@ -1,22 +1,32 @@
-import React from 'react'
-
-
+import {useState} from 'react'
+import {useDispatch} from 'react-redux'
+import { addTodo } from '../features/todos/todoSlice'
 
 function AddTodo() {
+
+    const [input , setInput] = useState('')
+    const dispatch = useDispatch() //Dipatch uses reducers to change values in store
+    const addTodoHandler = (e) => {
+        e.preventDefault()
+        dispatch(addTodo(input))
+        setInput('')
+    }
+
+
   return (
-    <form onSubmit={addTodoHandler} className="space-x-3 mt-12">
+    <form onSubmit={addTodoHandler} className="flex gap-2 mb-6">
       <input
         type="text"
-        className="bg-gray-800 rounded border border-gray-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-900 text-base outline-none text-gray-100 py-1 px-3 leading-8 transition-colors duration-200 ease-in-out"
-        placeholder="Enter a Todo..."
+        className="flex-1 bg-white rounded-lg border border-neutral-300 focus:border-neutral-900 text-sm outline-none text-neutral-900 placeholder-neutral-400 py-2.5 px-3.5 transition-colors"
+        placeholder="Add a task..."
         value={input}
         onChange={(e) => setInput(e.target.value)}
       />
       <button
         type="submit"
-        className="text-white bg-indigo-500 border-0 py-2 px-6 focus:outline-none hover:bg-indigo-600 rounded text-lg"
+        className="text-white bg-neutral-900 hover:bg-neutral-800 font-medium py-2.5 px-4 rounded-lg text-sm transition-colors cursor-pointer shrink-0"
       >
-        Add Todo
+        Add
       </button>
     </form>
   )
