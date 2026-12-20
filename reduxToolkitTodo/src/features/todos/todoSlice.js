@@ -27,7 +27,7 @@ const todoSlice = createSlice({
         },
         updateTodo: (state , action ) => {
             const {id ,text} = action.payload
-            state.todos = state.todos.map( (todo) => todo.id === id ? {...todo , ...text} : todo )
+            state.todos = state.todos.map( (todo) => todo.id === id ? {...todo , text} : todo )
         }
 
     }
