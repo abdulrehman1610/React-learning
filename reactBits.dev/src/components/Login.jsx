@@ -52,12 +52,22 @@ function Login() {
       </div>
 
       {/* Subtle dark veil for contrast */}
-      <div className="fixed inset-0 z-0 bg-black/35 pointer-events-none" />
+      <div className="fixed inset-0 z-0 bg-black/25 pointer-events-none" />
 
-      {/* Login Card — Liquid Glass */}
-      <div className="relative z-10 overflow-hidden w-full max-w-[420px] rounded-3xl bg-white/[0.06] backdrop-blur-2xl backdrop-saturate-150 border border-white/20 p-8 sm:p-9 shadow-[inset_0_1px_1px_rgba(255,255,255,0.32),0_24px_60px_rgba(0,0,0,0.55)]">
-        {/* Specular liquid-glass surface highlight */}
-        <div className="pointer-events-none absolute inset-0 rounded-3xl bg-gradient-to-br from-white/[0.14] via-white/[0.02] to-transparent" />
+      {/* Login Card — Clear Optical Glass */}
+      <div className="relative z-10 overflow-hidden w-full max-w-[420px] rounded-3xl bg-white/[0.02] backdrop-blur-[5px] backdrop-brightness-110 backdrop-contrast-110 backdrop-saturate-150 border border-white/25 p-8 sm:p-9 shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.5),inset_0_-1px_0.5px_rgba(255,255,255,0.12),inset_1px_0_0.5px_rgba(255,255,255,0.22),inset_-1px_0_0.5px_rgba(255,255,255,0.08),0_28px_70px_rgba(0,0,0,0.65)]">
+        {/* Razor-thin top edge glass refraction */}
+        <div className="pointer-events-none absolute inset-x-8 top-0 h-px bg-gradient-to-r from-transparent via-white/75 to-transparent" />
+        {/* Crisp angled glass reflection */}
+        <div
+          className="pointer-events-none absolute inset-0 rounded-3xl opacity-70"
+          style={{
+            background:
+              'linear-gradient(125deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.03) 22%, rgba(255,255,255,0) 42%, rgba(255,255,255,0) 76%, rgba(255,255,255,0.05) 100%)'
+          }}
+        />
+        {/* Subtle bottom edge bounce light */}
+        <div className="pointer-events-none absolute inset-x-10 bottom-0 h-px bg-gradient-to-r from-transparent via-white/25 to-transparent" />
 
         {/*
         <div className="absolute inset-0 z-0">
@@ -113,12 +123,12 @@ function Login() {
                 if (sent) setSent(false)
               }}
               placeholder="you@company.example"
-              className="w-full rounded-full bg-white/[0.06] backdrop-blur-md border border-white/15 focus:border-white/40 px-4 py-3 text-sm text-white placeholder-neutral-400 outline-none transition-colors shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
+              className="w-full rounded-full bg-black/30 backdrop-blur-[4px] border border-white/20 focus:border-white/50 px-4 py-3 text-sm text-white placeholder-neutral-400 outline-none transition-colors shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.25),inset_0_-1px_0.5px_rgba(0,0,0,0.3)]"
             />
 
             <button
               type="submit"
-              className="w-full rounded-full bg-white hover:bg-neutral-200 active:scale-[0.99] text-neutral-950 font-medium text-sm py-3 mt-4 transition cursor-pointer shadow-lg shadow-black/20"
+              className="w-full rounded-full bg-white hover:bg-neutral-200 active:scale-[0.99] text-neutral-950 font-medium text-sm py-3 mt-4 transition cursor-pointer shadow-[0_8px_24px_rgba(0,0,0,0.35)]"
             >
               {sent ? 'Magic link sent' : 'Send magic link'}
             </button>
@@ -131,7 +141,7 @@ function Login() {
           <div className="space-y-3">
             <button
               type="button"
-              className="w-full rounded-full bg-white/[0.06] hover:bg-white/[0.12] backdrop-blur-md border border-white/15 text-white font-medium text-sm py-3 flex items-center justify-center gap-2.5 transition-colors cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
+              className="w-full rounded-full bg-white/[0.03] hover:bg-white/[0.09] backdrop-blur-[4px] border border-white/20 text-white font-medium text-sm py-3 flex items-center justify-center gap-2.5 transition-colors cursor-pointer shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.28),inset_0_-1px_0.5px_rgba(255,255,255,0.06)]"
             >
               <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path d="M12.48 10.92v3.28h7.84c-.24 1.84-.853 3.187-1.787 4.133-1.147 1.147-2.933 2.4-6.053 2.4-4.827 0-8.6-3.893-8.6-8.72s3.773-8.72 8.6-8.72c2.6 0 4.507 1.027 5.907 2.347l2.307-2.307C18.747 1.44 16.133 0 12.48 0 5.867 0 .307 5.387.307 12s5.56 12 12.173 12c3.573 0 6.267-1.173 8.373-3.36 2.16-2.16 2.84-5.213 2.84-7.667 0-.76-.053-1.467-.173-2.053H12.48z" />
@@ -141,7 +151,7 @@ function Login() {
 
             <button
               type="button"
-              className="w-full rounded-full bg-white/[0.06] hover:bg-white/[0.12] backdrop-blur-md border border-white/15 text-white font-medium text-sm py-3 flex items-center justify-center gap-2.5 transition-colors cursor-pointer shadow-[inset_0_1px_0_rgba(255,255,255,0.12)]"
+              className="w-full rounded-full bg-white/[0.03] hover:bg-white/[0.09] backdrop-blur-[4px] border border-white/20 text-white font-medium text-sm py-3 flex items-center justify-center gap-2.5 transition-colors cursor-pointer shadow-[inset_0_1px_0.5px_rgba(255,255,255,0.28),inset_0_-1px_0.5px_rgba(255,255,255,0.06)]"
             >
               <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
                 <path
