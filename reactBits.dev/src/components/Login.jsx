@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import HoloMosaic from './HoloMosaic'
 import Silk from './Silk'
 
 function Login() {
@@ -12,9 +13,49 @@ function Login() {
   }
 
   return (
-    <div className="min-h-screen w-full bg-[#0b0b0c] flex flex-col items-center justify-center px-4 py-10 text-white">
+    <div className="relative min-h-screen w-full bg-[#0b0b0c] flex flex-col items-center justify-center px-4 py-10 text-white overflow-hidden">
+      {/* Full-screen HoloMosaic WebGL Background */}
+      <div className="fixed inset-0 z-0">
+        <HoloMosaic
+          color="#0b0b0c"
+          metalColor="#d4dae6"
+          spectrum="cool"
+          tileSize={1.15}
+          gap={0.07}
+          scatter={0.25}
+          tilt={0.28}
+          saturation={0.08}
+          intensity={0.75}
+          ripple={0.45}
+          glitter={0.35}
+          sheen={0.5}
+          grain={0.06}
+          speed={0.3}
+          intro
+          mouseInteraction
+          flipOnClick
+          roundness={0.18}
+          bevel={0.3}
+          rotation={0}
+          swirl={0.8}
+          bands={1.2}
+          softness={0.6}
+          variation={0}
+          filter="none"
+          filterSize={1}
+          fade={0.15}
+          opacity={0.9}
+          mouseStrength={0.8}
+          mouseRadius={0.24}
+          lightMode={false}
+        />
+      </div>
+
+      {/* Subtle dark veil for contrast */}
+      <div className="fixed inset-0 z-0 bg-black/35 pointer-events-none" />
+
       {/* Login Card with Silk Background inside */}
-      <div className="relative overflow-hidden w-full max-w-[420px] rounded-3xl border border-white/[0.12] p-8 sm:p-9 shadow-2xl">
+      <div className="relative z-10 overflow-hidden w-full max-w-[420px] rounded-3xl border border-white/[0.12] p-8 sm:p-9 shadow-2xl">
         {/* Silk WebGL Background scoped to the card */}
         <div className="absolute inset-0 z-0">
           <Silk
@@ -113,13 +154,13 @@ function Login() {
       </div>
 
       {/* Footer */}
-      <p className="text-sm text-neutral-400 mt-7 text-center">
+      <p className="relative z-10 text-sm text-neutral-400 mt-7 text-center">
         New to Tabs?{' '}
         <a href="#" className="font-semibold text-white hover:underline">
           Create an account
         </a>
       </p>
-      <p className="text-xs text-neutral-400 mt-3.5 text-center">
+      <p className="relative z-10 text-xs text-neutral-400 mt-3.5 text-center">
         By continuing, you agree to our{' '}
         <a href="#" className="underline underline-offset-2 hover:text-neutral-200">
           terms
