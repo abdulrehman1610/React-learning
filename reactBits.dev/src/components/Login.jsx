@@ -33,7 +33,7 @@ function Login() {
           speed={0.3}
           intro
           mouseInteraction
-          flipOnClick
+          flipOnClick={false}
           roundness={0.18}
           bevel={0.3}
           rotation={0}
