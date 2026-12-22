@@ -88,20 +88,20 @@ export default function Hero({ onQuickAdd }) {
         </svg>
 
         {/*
-          Aspect-locked Inner Composition Container:
-          Keeps headline, burger, curly arrow, and tagline tightly composed
-          without wide-screen voids while the stage & cutouts stay 100% full-width.
+          Inner Composition Container:
+          Fills 100% width across standard & windowed 16:9 screens (matching fullscreen view)
+          and only caps extreme 21:9+ ultrawide displays.
         */}
-        <div className="relative z-10 flex flex-col gap-5 min-[861px]:block min-[861px]:mx-auto min-[861px]:h-full min-[861px]:w-full min-[861px]:max-w-[calc(var(--s)*15.6)]">
-          {/* Left Column: Display Headline + Kissing Dual-Pill CTA */}
-          <div className="relative z-10 flex flex-col items-start min-[861px]:absolute min-[861px]:left-[2.2%] min-[861px]:top-[18.8%]">
-            <h1 className="m-0 flex flex-col font-display font-normal uppercase text-cream text-[clamp(56px,16vw,84px)] min-[861px]:text-[calc(var(--s)*1.26)] leading-[0.97] tracking-[0.005em]">
+        <div className="relative z-10 flex flex-col gap-5 min-[861px]:block min-[861px]:mx-auto min-[861px]:h-full min-[861px]:w-full min-[861px]:max-w-[calc(var(--s)*16.2)]">
+          {/* Left Column: Vertically Centered Display Headline + Split Dual-Pill CTA */}
+          <div className="relative z-10 flex flex-col items-start min-[861px]:absolute min-[861px]:left-[2.2%] min-[861px]:top-[var(--top-step-y)] min-[861px]:bottom-[var(--marquee-h)] min-[861px]:justify-center">
+            <h1 className="m-0 flex flex-col font-display font-normal uppercase text-cream text-[clamp(56px,16vw,84px)] min-[861px]:text-[min(calc(var(--s)*1.26),17.2svh)] leading-[0.96] tracking-[0.005em]">
               <span className="block">BURGERS</span>
               <span className="block">MADE TO</span>
               <span className="block text-yellow">BE CRAVED</span>
             </h1>
 
-            <div className="group/cta mt-[22px] min-[861px]:mt-[calc(var(--s)*0.58)] inline-flex items-center">
+            <div className="group/cta mt-[22px] min-[861px]:mt-[min(calc(var(--s)*0.5),4.5svh)] inline-flex items-center">
               <Link
                 to="/order"
                 className="inline-flex items-center justify-center h-[53px] px-[29px] min-[861px]:h-[calc(var(--s)*0.53)] min-[861px]:px-[calc(var(--s)*0.29)] rounded-full bg-cream text-crimson text-[12px] min-[861px]:text-[calc(var(--s)*0.12)] font-medium tracking-[0.04em] transition duration-200 group-hover/cta:bg-yellow"
@@ -141,14 +141,14 @@ export default function Hero({ onQuickAdd }) {
               alt={activeBurger.shortName}
               className={
                 activeBurger.isBoxHero
-                  ? 'select-none object-contain object-bottom w-[min(100%,340px)] h-auto -mt-2 -mb-6 mx-auto min-[861px]:m-0 min-[861px]:absolute min-[861px]:left-[52.8%] min-[861px]:bottom-0 min-[861px]:-translate-x-1/2 min-[861px]:h-[97.5%] min-[861px]:w-auto min-[861px]:max-w-none min-[861px]:animate-burger-swap'
+                  ? 'select-none object-contain object-bottom w-[min(100%,340px)] h-auto -mt-2 -mb-6 mx-auto min-[861px]:m-0 min-[861px]:absolute min-[861px]:left-[52.8%] min-[861px]:bottom-0 min-[861px]:-translate-x-1/2 min-[861px]:h-[98.5%] min-[861px]:w-auto min-[861px]:max-w-none min-[861px]:animate-burger-swap'
                   : 'select-none object-contain w-[min(85%,260px)] h-auto my-3 mx-auto min-[861px]:m-0 min-[861px]:absolute min-[861px]:left-[52%] min-[861px]:top-1/2 min-[861px]:-translate-x-1/2 min-[861px]:-translate-y-[52%] min-[861px]:h-[58%] min-[861px]:w-auto min-[861px]:drop-shadow-[0_24px_30px_rgba(45,5,7,0.42)] min-[861px]:animate-burger-swap'
               }
             />
           </div>
 
-          {/* Right Column: Hand-Drawn Brush Loop Arrow + Price Callout + Tagline */}
-          <div className="relative z-[12] flex flex-col items-start gap-3 w-full min-[861px]:absolute min-[861px]:left-[68%] min-[861px]:right-[2%] min-[861px]:top-[23.4%] min-[861px]:w-auto min-[861px]:gap-0">
+          {/* Right Column: Vertically Centered Brush Loop Arrow + Price Callout + Tagline */}
+          <div className="relative z-[12] flex flex-col items-start gap-3 w-full min-[861px]:absolute min-[861px]:left-[68%] min-[861px]:right-[2%] min-[861px]:top-[var(--top-step-y)] min-[861px]:bottom-[var(--br-step-y)] min-[861px]:justify-center min-[861px]:w-auto min-[861px]:gap-0">
             <div className="flex items-start gap-[calc(var(--s)*0.06)] w-full">
               <svg
                 className="w-24 h-auto shrink-0 min-[861px]:w-[calc(var(--s)*1.62)] min-[861px]:mt-[calc(var(--s)*0.08)]"
@@ -202,7 +202,7 @@ export default function Hero({ onQuickAdd }) {
               </div>
             </div>
 
-            <p className="m-0 max-w-[320px] min-[861px]:max-w-[calc(var(--s)*2.62)] min-[861px]:mt-[calc(var(--s)*1.22)] min-[861px]:ml-[calc(var(--s)*1.12)] text-cream/92 text-[13px] min-[861px]:text-[calc(var(--s)*0.138)] font-normal leading-[1.48]">
+            <p className="m-0 max-w-[320px] min-[861px]:max-w-[calc(var(--s)*2.62)] min-[861px]:mt-[min(calc(var(--s)*1.16),11svh)] min-[861px]:ml-[calc(var(--s)*1.12)] text-cream/92 text-[13px] min-[861px]:text-[calc(var(--s)*0.138)] font-normal leading-[1.48]">
               {activeBurger.description}
             </p>
           </div>
