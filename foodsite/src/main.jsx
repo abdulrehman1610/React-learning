@@ -16,6 +16,15 @@ const router = createBrowserRouter([
         element: <HomePage />,
       },
       {
+        path: 'about',
+        element: (
+          <PlaceholderPage
+            title="Our Story"
+            subtitle="Big flavours, fresh ingredients, and zero boring bites — full story page coming up."
+          />
+        ),
+      },
+      {
         path: 'menu',
         element: (
           <PlaceholderPage
