@@ -9,9 +9,11 @@
   --color-yellow: #fbda67;
   --color-yellow-soft: #fce282;
   --color-gold-nav: #f7c97e;
+  --color-olive-copy: #545142;
   --color-ink: #1a1412;
 
   --font-display: 'Anton', Impact, 'Arial Narrow', sans-serif;
+  --font-condensed: 'Barlow Condensed', 'Anton', Impact, sans-serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
 
   --animate-marquee: smashMarquee 28s linear infinite;
@@ -20,11 +22,11 @@
 
 :root {
   /*
-   * Unified fluid design scale unit (--s = 100px at the 1352x878 reference):
-   * Scales NavBar, S-curve cutouts, MiniHeroMenu, typography, and spacing
-   * proportionally across laptops, 1080p, 2K, and ultrawide screens.
+   * Unified fluid design scale unit:
+   * Balanced so normal windowed 16:9 browsers (e.g. 1920x866 with browser chrome)
+   * match fullscreen 16:9 proportions without shrinking or indenting inward.
    */
-  --s: clamp(74px, min(7.4vw, 11.39svh), 148px);
+  --s: clamp(74px, min(6.4vw, 13.6svh), 152px);
 
   --nav-h: calc(var(--s) * 0.84);
   --cutout-gap: calc(var(--s) * 0.14);
