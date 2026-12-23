@@ -1,0 +1,16 @@
+{
+  "version": "2.28",
+  "children": [
+    {
+      "type": "page",
+      "id": "page",
+      "name": "Page 1"
+    },
+    {
+      "type": "page",
+      "id": "OQs4b",
+      "name": "Page 2"
+    }
+  ],
+  "fileToken": "904b0307-9fa0-4a92-8f87-76588f52ff25"
+}
