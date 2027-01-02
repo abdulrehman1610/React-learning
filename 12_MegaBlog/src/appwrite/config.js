@@ -18,8 +18,8 @@ export class Service {
     async createPost({title, content, slug, featuredImage, status, userId}) {
        try{
             const result = await this.tablesDB.createRow({
-            databaseId: conf.appwriteDatabaseID,
-            collectionId: conf.appwriteCollectionID,
+            databaseId: conf.appwriteDatabaseId,
+            tableId: conf.appwriteCollectionId,
             rowId: slug,
             data: {
                     'title':title,
@@ -42,8 +42,8 @@ export class Service {
     async updatePost(slug, {title, content, featuredImage, status}){
         try{
             const result = await this.tablesDB.updateRow({
-                    databaseId: conf.appwriteDatabaseID,
-                    collectionId: conf.appwriteCollectionID,
+                    databaseId: conf.appwriteDatabaseId,
+                    tableId: conf.appwriteCollectionId,
                     rowId: slug,
                     data: {
                         'title':title,
@@ -62,8 +62,8 @@ export class Service {
     async deletePost(slug){
         try{
             const result = await this.tablesDB.deleteRow({
-                databaseId:conf.appwriteDatabaseID,
-                collectionId: conf.appwriteCollectionID,
+                databaseId: conf.appwriteDatabaseId,
+                tableId: conf.appwriteCollectionId,
                 rowId: slug,
             });
             return true;
@@ -77,8 +77,8 @@ export class Service {
     async getPost(slug){
         try{
             const result = await this.tablesDB.getRow({
-                databaseId: conf.appwriteDatabaseID,
-                collectionId: conf.appwriteCollectionID,
+                databaseId: conf.appwriteDatabaseId,
+                tableId: conf.appwriteCollectionId,
                 rowId: slug
             });
             return result;
@@ -91,7 +91,7 @@ export class Service {
         try {
             return await this.tablesDB.listRows({
                 databaseId: conf.appwriteDatabaseId,
-                collectionId: conf.appwriteCollectionId,
+                tableId: conf.appwriteCollectionId,
                 queries,
             });
         } catch (error) {
@@ -128,9 +128,9 @@ export class Service {
         }
     }
 
-    async getFilePreview(fileId) {
+    getFilePreview(fileId) {
         try {
-            return await this.bucket.getFilePreview({
+            return this.bucket.getFilePreview({
                 bucketId: conf.appwriteBucketId,
                 fileId,
             });
