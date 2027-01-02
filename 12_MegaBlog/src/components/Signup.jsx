@@ -1,12 +1,12 @@
 import { useState } from "react"
 import { Link, useNavigate } from "react-router-dom"
 import { Button, Input, Logo } from "./index"
-import { authService } from "../appwrite/auth"
+import  authService  from "../appwrite/auth"
 import { useDispatch } from "react-redux"
 import { login as authLogin } from "../store/authSlice"
 import { useForm } from "react-hook-form"
 
-function Signup() {
+export default function Signup() {
 
     const dispatch = useDispatch()
     const navigate = useNavigate()
@@ -20,7 +20,7 @@ function Signup() {
             if (userData) {
                 const userData = await authService.getCurrentUser()
                 if (userData) {
-                    dispatch(authLogin(userData))
+                    dispatch(authLogin({userData}))
                     navigate('/')
                 }
             }
