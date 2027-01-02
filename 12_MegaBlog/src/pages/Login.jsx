@@ -1,8 +1,13 @@
+import { Container, PostForm } from '../components'
 
-function Login() {
+function AddPost() {
   return (
-    <div>Login</div>
+    <div className='py-8'>
+        <Container>
+            <PostForm />
+        </Container>
+    </div>
   )
 }
 
-export default Login
+export default AddPost
